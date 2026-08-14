@@ -1,0 +1,225 @@
+<!-- HP-BUILDER-PLACEHOLDER-IMAGE industry-slug="null" -->
+<!DOCTYPE html>
+<html lang="ja" data-hp-placeholder-image="true">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>炭火焼き鳥 むさし</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho&family=Noto+Sans+JP&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1a1208; --surface: #2a1e0e; --ink: #f0e6d0; --ink-soft: #b8a882;
+    --accent: #c8860a; --accent-soft: #7a4f1a; --line: #3d2e14;
+    --font-head: 'Shippori Mincho', sans-serif; --font-body: 'Noto Sans JP', sans-serif;
+    --weight-head: 600; --tracking: 0.06em;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-body); background: var(--bg); color: var(--ink); line-height: 1.8; }
+  a { color: inherit; }
+  /* ---- ナビ（左：店名リンク／右：セクションリンク群）。店名は業種によっては
+       長くなり得る（例：「youデザイン株式会社」）ため、固定幅・nowrapにはせず、
+       flex-wrapで折り返しを許容する。768px以下では縦積みに切り替える。
+       ロゴ画像は扱わない（ヒアリングで受け取る仕組みが現状無いため店名テキストのみ）。 ---- */
+  nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px 24px;
+    padding: 20px 32px; border-bottom: 1px solid var(--line); background: var(--surface);
+    flex-wrap: wrap;
+  }
+  .nav-brand {
+    font-family: var(--font-head); font-weight: var(--weight-head); letter-spacing: var(--tracking);
+    font-size: 16px; text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 24px; flex-wrap: wrap; }
+  nav a { text-decoration: none; font-size: 13px; }
+  @media (max-width: 768px) {
+    nav { flex-direction: column; align-items: flex-start; }
+  }
+  /* ---- ヒーロー（retail-light.htmlの構造を移植。全画面背景＋文字を重ねる）----
+     色はpaletteのCSS変数のみを使用する。例外は写真の上に重ねる白文字と、
+     オーバーレイの黒半透明グラデーションのみ（画像次第でpalette色は読めなくなるため）。
+     画像が無い場合（.hero に has-photo が付かない）は、::afterも白文字化も
+     発動せず、--surface背景の上にink色の文字を表示するだけの構成になる。 */
+  .hero { position: relative; height: 60vh; min-height: 380px; overflow: hidden; background: var(--surface); }
+  .hero-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero.has-photo::after {
+    content: ""; position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(to right, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.40) 50%, rgba(0,0,0,0) 75%);
+  }
+  .hero-text {
+    position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; padding: 24px;
+  }
+  .hero-text h1 {
+    font-family: var(--font-head); font-weight: var(--weight-head); letter-spacing: var(--tracking);
+    font-size: clamp(24px,4vw,38px); margin-bottom: 16px; color: var(--ink);
+  }
+  .hero-text .lead { max-width: 40em; color: var(--ink-soft); }
+  .hero.has-photo .hero-text h1,
+  .hero.has-photo .hero-text .lead {
+    color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  @media (max-width: 768px) {
+    .hero.has-photo::after { background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.40) 50%, rgba(0,0,0,0.45) 100%); }
+  }
+  .sec { max-width: 960px; margin: 0 auto; padding: 56px 24px; }
+  /* ---- セクション背景の交互切り替え（heroを除く。奇数番目は無指定=--bgのまま）---- */
+  .sec-alt { background: var(--surface); }
+  .sec-title { font-family: var(--font-head); font-weight: var(--weight-head); letter-spacing: var(--tracking); font-size: 22px; margin-bottom: 24px; color: var(--accent); }
+  .body-text { color: var(--ink-soft); max-width: 42em; }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 18px; margin-top: 12px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
+  .card-name { font-weight: 700; margin-bottom: 4px; }
+  .card-role { font-size: 12px; color: var(--accent); margin-bottom: 8px; }
+  .card-desc { font-size: 13px; color: var(--ink-soft); }
+  .card-price { margin-top: 8px; font-weight: 700; color: var(--accent); }
+  .faq-list { display: flex; flex-direction: column; gap: 4px; }
+  .faq-item { border-bottom: 1px solid var(--line); padding: 14px 0; }
+  .faq-item:last-child { border-bottom: none; }
+  /* ---- retail-advance.htmlの実装（list-styleリセット＋::-webkit-details-markerの
+       非表示＋::beforeで独自マーカー）に準じるが、retail-advanceの"Q"マーカーは
+       開閉状態に関わらず見た目が変化しない静的な文字だった。ここでは開閉が
+       視覚的に分かるよう、マーカーを回転させる方式を追加している
+       （.faq-itemがdetails要素そのものなので[open]属性セレクタで直接判定できる）。 ---- */
+  .faq-item summary {
+    list-style: none; cursor: pointer; font-weight: 700;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::before {
+    content: "▸"; color: var(--accent); font-weight: 900; flex: 0 0 auto;
+    transition: transform 0.2s ease;
+  }
+  .faq-item[open] summary::before { transform: rotate(90deg); }
+  .faq-item p { margin-top: 8px; margin-left: 24px; color: var(--ink-soft); font-size: 13px; }
+  /* ---- FAQが1件しかない場合でも「完成した箱」に見えるよう.faq-listを囲む。
+       .contact-boxとは違い一覧として横幅を使うため width:100% にし、各.faq-itemが
+       自前のpadding/区切り線を持つため、箱側の縦paddingは最小限にとどめる。 ---- */
+  .faq-box {
+    width: 100%; margin-top: 24px; padding: 4px 24px;
+    background: var(--surface); border: 1px solid var(--accent); border-radius: 12px;
+  }
+  /* ---- retail-light.htmlの.contact-box方式（dl/dt/ddをやめ、カード内に
+       文章として縦に並べる）。dtの固定幅にラベルが収まらず折り返す問題を、
+       構造自体を変えて解消する。色はpaletteのCSS変数のみを使用する。
+       access（住所・営業時間）に加え、contact（リード文＋連絡手段）も
+       同程度にコンテンツが薄いため同じ方式を適用している。 ---- */
+  .contact-box {
+    width: fit-content; margin: 24px auto 0; padding: 26px 42px;
+    background: var(--surface); border: 1px solid var(--accent); border-radius: 12px;
+  }
+  .contact-box p { font-size: 14px; margin-bottom: 8px; color: var(--ink); }
+  .contact-box p:last-child { margin-bottom: 0; }
+  /* ---- .faq-box/.contact-boxは背景に--surfaceを使うため、それらを含む
+       セクション自体が.sec-alt（背景--surface）のときは同化して箱として
+       認識できなくなる。セクションが.sec-altのときは箱の背景を--bgに反転し、
+       常にセクション背景とのコントラストを確保する。 ---- */
+  .sec-alt .faq-box,
+  .sec-alt .contact-box {
+    background: var(--bg);
+  }
+  .photo-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(140px,1fr)); gap: 12px; margin-top: 16px; }
+  .photo-ph { aspect-ratio: 4/3; background: var(--surface); border: 1px dashed var(--line); display: flex; align-items: center; justify-content: center; color: var(--ink-soft); font-size: 11px; letter-spacing: 0.1em; }
+  .news-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+  .news-item { display: flex; gap: 16px; font-size: 13px; border-bottom: 1px dashed var(--line); padding-bottom: 10px; }
+  .news-date { color: var(--ink-soft); flex: 0 0 90px; }
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-brand" href="#hero">炭火焼き鳥 むさし</a>
+  <div class="nav-links"><a href="#about">むさしについて</a><a href="#menu">おしながき</a><a href="#staff">店主紹介</a><a href="#faq">よくあるご質問</a><a href="#access">アクセス</a><a href="#contact">ご予約・お問い合わせ</a></div>
+</nav>
+  <section class="hero has-photo" id="hero">
+    <img class="hero-photo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NjAiIGhlaWdodD0iNTQwIiB2aWV3Qm94PSIwIDAgOTYwIDU0MCI+CiAgPHJlY3Qgd2lkdGg9Ijk2MCIgaGVpZ2h0PSI1NDAiIGZpbGw9IiNkZGQ1Y2MiLz4KICA8dGV4dCB4PSI0ODAiIHk9IjI1NSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IiM4YzgwNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlBIT1RP77yI5Luu55S75YOP77yJPC90ZXh0PgogIDx0ZXh0IHg9IjQ4MCIgeT0iMjk1IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzhjODA3OCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5YWs6ZaL5YmN44Gr5a6f6Zqb44Gu5YaZ55yf44G45beu44GX5pu/44GI44Gm44GP44Gg44GV44GEPC90ZXh0Pgo8L3N2Zz4=" alt="炭火と地鶏、その日だけの一本。">
+    <div class="hero-text">
+      <h1>炭火と地鶏、その日だけの一本。</h1>
+      <p class="lead">朝引きの地鶏を仕入れ、その日のうちに串を打つ。備長炭の火だけを頼りに、焼き手が一本一本と向き合う。静かに、丁寧に。そういう時間を大切にしたい方へ。</p>
+    </div>
+  </section>
+  <section class="sec" id="about">
+    <h2 class="sec-title">むさしについて</h2>
+    <p class="body-text">毎朝仕入れた地鶏を、その日のうちに串へと仕立てます。使う炭は備長炭のみ。焼き場に立つのは店主一人です。その日の仕入れによって串の顔ぶれは変わります。決まりきったメニュー表ではなく、素材と火の状態に正直でいたい。そんな考えから、日々の仕事が積み重なっています。お酒を傾けながら、ゆっくりとした時間をお過ごしください。</p>
+  </section>
+  <section class="sec sec-alt" id="menu">
+    <h2 class="sec-title">おしながき</h2>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-name">串（一本）</div>
+        <div class="card-desc">朝引きの地鶏を備長炭で丁寧に焼き上げた、その日限りの一串。</div>
+        <div class="card-price">250円〜380円</div>
+      </div>
+      <div class="card">
+        <div class="card-name">おまかせ5本盛り</div>
+        <div class="card-desc">その日の仕入れから店主が選んだ五本をひとまとめに。</div>
+        <div class="card-price">1,480円</div>
+      </div>
+      <div class="card">
+        <div class="card-name">コース（8品）</div>
+        <div class="card-desc">厳選した串料理を中心に、全8品をご提供するおまかせコース。</div>
+        <div class="card-price">4,500円</div>
+      </div>
+      <div class="card">
+        <div class="card-name">コース（10品・飲み放題付き）</div>
+        <div class="card-desc">全10品に飲み放題が付いた、接待や会食にも対応のコース。</div>
+        <div class="card-price">6,000円</div>
+      </div>
+      <div class="card">
+        <div class="card-name">日本酒</div>
+        <div class="card-desc">常時15種類ほどを取り揃え。串との相性を考えてご提案します。</div>
+        
+      </div></div>
+  </section>
+  <section class="sec" id="staff">
+    <h2 class="sec-title">店主紹介</h2>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-name">武藤</div>
+        <div class="card-role">店主・焼き手</div>
+        <div class="card-desc">焼き場に立って15年になります。毎日仕入れた素材と、その日の炭の状態に向き合いながら、一本ずつ焼いています。</div>
+      </div></div>
+  </section>
+  <section class="sec sec-alt" id="faq">
+    <h2 class="sec-title">よくあるご質問</h2>
+    <div class="faq-box">
+      <div class="faq-list">
+      <details class="faq-item">
+        <summary>予約は必要ですか？</summary>
+        <p>ご予約いただけますと、よりスムーズにご案内できます。当日のご来店も歓迎しておりますが、席の状況によってはお待ちいただく場合がございます。詳しくはお気軽にお問い合わせください。</p>
+      </details>
+      <details class="faq-item">
+        <summary>一人でも入れますか？</summary>
+        <p>もちろんです。お一人でお越しの方も歓迎しております。ゆっくりとお酒と串をお楽しみいただけます。</p>
+      </details>
+      <details class="faq-item">
+        <summary>コースはありますか？</summary>
+        <p>4,500円（8品）と6,000円（10品・飲み放題付き）の2種類をご用意しております。接待や少人数の会食にもご利用いただけます。</p>
+      </details>
+      <details class="faq-item">
+        <summary>子ども連れでも大丈夫ですか？</summary>
+        <p>お子様連れでのご来店については、事前にお問い合わせいただけますと幸いです。</p>
+      </details>
+      <details class="faq-item">
+        <summary>駐車場はありますか？</summary>
+        <p>専用の駐車場については、お問い合わせいただくか、近隣の駐車場をご利用ください。</p>
+      </details></div>
+    </div>
+  </section>
+  <section class="sec" id="access">
+    <h2 class="sec-title">アクセス</h2>
+    <p class="body-text">お車でお越しの際は、お近くのコインパーキングをご利用ください。公共交通機関でのご来店もおすすめです。</p>
+    <div class="contact-box">
+      <p>福岡県福岡市中央区大名2-8-14 サンライズ大名1F</p>
+      <p>電話：092-123-4567</p>
+      <p>営業時間：17:30〜24:00（ラストオーダー23:00）。日曜・祝日休み。</p>
+    </div>
+  </section>
+  <section class="sec sec-alt" id="contact">
+    <h2 class="sec-title">ご予約・お問い合わせ</h2>
+    <div class="contact-box">
+      <p>ご予約やご不明な点は、お気軽にお電話またはフォームよりお問い合わせください。</p>
+      <p>お問い合わせ方法：電話・予約</p>
+    </div>
+  </section>
+</body>
+</html>
